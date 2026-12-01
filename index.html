@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sanjeev Krishnan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Layout idea: every block is a detection box with a small category label, like model output on a frame. */
+  --bg: #f2f4f6;
+  --surface: #ffffff;
+  --ink: #11151b;
+  --muted: #566070;
+  --line: #d3d9e0;
+  --accent: #d63d12;
+  --accent-ink: #ffffff;
+  --display: 'Archivo', 'Arial Narrow', Arial, sans-serif;
+  --body: 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d1014;
+    --surface: #151a21;
+    --ink: #eef1f4;
+    --muted: #9aa5b4;
+    --line: #2a323c;
+    --accent: #ff6a3d;
+    --accent-ink: #0d1014;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0d1014;
+  --surface: #151a21;
+  --ink: #eef1f4;
+  --muted: #9aa5b4;
+  --line: #2a323c;
+  --accent: #ff6a3d;
+  --accent-ink: #0d1014;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration-color: var(--accent); text-underline-offset: 3px; text-decoration-thickness: 2px; }
+a:hover { color: var(--accent); }
+a:focus-visible, .btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+
+.wrap { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+.bar { display: flex; flex-wrap: wrap; gap: 12px 28px; justify-content: space-between; align-items: center; padding: 20px 0; font-family: var(--mono); font-size: 0.8125rem; color: var(--muted); }
+.bar nav { display: flex; flex-wrap: wrap; gap: 6px 20px; }
+.bar a { text-decoration: none; }
+.bar a:hover { color: var(--accent); }
+
+.box { position: relative; border: 2px solid var(--accent); padding: 34px 22px 22px; }
+.tag {
+  position: absolute; left: -2px; top: 0; transform: translateY(-100%);
+  background: var(--accent); color: var(--accent-ink);
+  font-family: var(--mono); font-size: 0.75rem; font-weight: 500; letter-spacing: 0.02em;
+  padding: 3px 9px 3px 8px; line-height: 1.4;
+}
+
+.hero { padding: 40px 0 56px; display: grid; gap: 32px; }
+.hero .box { padding: 38px clamp(18px, 4vw, 40px) clamp(22px, 4vw, 38px); }
+h1 {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 800;
+  font-stretch: 125%;
+  font-variation-settings: "wdth" 125;
+  font-size: clamp(2.5rem, 9.2vw, 6.25rem);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 32px 56px; align-items: start; }
+.lede { margin: 0; font-size: 1.25rem; line-height: 1.5; max-width: 38ch; }
+.roles { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; padding: 0; list-style: none; }
+.roles li { font-family: var(--mono); font-size: 0.8125rem; padding: 4px 10px; border: 2px solid var(--accent); }
+.facts { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; font-family: var(--mono); font-size: 0.875rem; color: var(--muted); }
+.facts strong { color: var(--ink); font-weight: 500; }
+.links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.btn {
+  display: inline-block; padding: 9px 16px; border: 2px solid var(--ink); color: var(--ink);
+  font-family: var(--mono); font-size: 0.875rem; text-decoration: none; background: transparent;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.btn:hover { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.btn.primary { background: var(--ink); color: var(--bg); }
+.btn.primary:hover { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+
+section.block { padding: 48px 0; border-top: 1px solid var(--line); }
+.sec-head { display: flex; align-items: baseline; gap: 14px; margin: 0 0 28px; }
+.sec-head h2 { margin: 0; font-family: var(--display); font-weight: 750; font-stretch: 110%; font-variation-settings: "wdth" 110; font-size: clamp(1.6rem, 4vw, 2.25rem); letter-spacing: -0.01em; line-height: 1.1; }
+.sec-head span { font-family: var(--mono); font-size: 0.8125rem; color: var(--muted); }
+
+.projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 44px 28px; }
+.card { background: var(--surface); border: 2px solid var(--line); padding: 30px 22px 22px; position: relative; display: flex; flex-direction: column; gap: 14px; transition: border-color 0.15s; }
+.card:hover { border-color: var(--accent); }
+.card .tag { background: var(--ink); color: var(--bg); }
+.card:hover .tag { background: var(--accent); color: var(--accent-ink); }
+.card.wide { grid-column: 1 / -1; }
+.card h3 { margin: 0; font-family: var(--display); font-weight: 700; font-stretch: 105%; font-variation-settings: "wdth" 105; font-size: 1.5rem; line-height: 1.2; letter-spacing: -0.01em; }
+.card .when { font-family: var(--mono); font-size: 0.8125rem; color: var(--muted); margin-top: -8px; }
+.card ul.points { margin: 0; padding-left: 1.1em; color: var(--muted); display: grid; gap: 8px; max-width: 70ch; }
+.card ul.points strong { color: var(--ink); font-weight: 600; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.chips li { font-family: var(--mono); font-size: 0.75rem; padding: 2px 8px; border: 1px solid var(--line); color: var(--muted); }
+.stats { display: flex; flex-wrap: wrap; gap: 14px 40px; margin: 4px 0; }
+.stat { display: grid; gap: 2px; }
+.stat b { font-family: var(--display); font-weight: 800; font-stretch: 115%; font-variation-settings: "wdth" 115; font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.stat span { font-family: var(--mono); font-size: 0.75rem; color: var(--muted); }
+
+.rows { display: grid; gap: 0; }
+.row { display: grid; grid-template-columns: minmax(0, 200px) minmax(0, 1fr); gap: 8px 32px; padding: 20px 0; border-top: 1px solid var(--line); }
+.row:first-child { border-top: 0; padding-top: 0; }
+.row .when { font-family: var(--mono); font-size: 0.8125rem; color: var(--muted); padding-top: 4px; }
+.row h3 { margin: 0 0 4px; font-family: var(--display); font-weight: 700; font-stretch: 105%; font-variation-settings: "wdth" 105; font-size: 1.25rem; line-height: 1.25; }
+.row p { margin: 0; color: var(--muted); max-width: 66ch; }
+.row p + p { margin-top: 6px; }
+.row ul { margin: 6px 0 0; padding-left: 1.1em; color: var(--muted); display: grid; gap: 6px; max-width: 66ch; }
+
+.skills { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 28px; }
+.skills .box { padding: 26px 20px 20px; border-color: var(--line); }
+.skills .tag { background: var(--ink); color: var(--bg); }
+.skills .chips li { font-size: 0.8125rem; color: var(--ink); border-color: var(--line); padding: 3px 9px; }
+
+.contact { display: grid; gap: 20px; }
+.contact p { margin: 0; font-size: 1.25rem; max-width: 44ch; }
+.addr { font-family: var(--mono); font-size: 0.9375rem; color: var(--muted); display: grid; gap: 4px; }
+.addr a { color: var(--ink); }
+
+footer { padding: 28px 0 48px; border-top: 1px solid var(--line); font-family: var(--mono); font-size: 0.75rem; color: var(--muted); }
+
+@media (max-width: 760px) {
+  .hero-grid, .projects, .skills { grid-template-columns: minmax(0, 1fr); }
+  .row { grid-template-columns: minmax(0, 1fr); }
+  .row .when { padding-top: 0; }
+  .lede { font-size: 1.125rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="bar">
+    <span>sanjeev / profile</span>
+    <nav aria-label="Sections">
+      <a href="#work">Projects</a>
+      <a href="#paper">Publication</a>
+      <a href="#school">Experience</a>
+      <a href="#stack">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+
+  <header class="hero">
+    <div class="box">
+      <span class="tag">engineer</span>
+      <h1>Sanjeev Sreekumar Krishnan</h1>
+    </div>
+    <div class="hero-grid">
+      <div>
+        <p class="lede">I build ML systems and full-stack apps, from model training through deployment. MS in Computer Science from Washington State University, now looking for full-time roles in the US.</p>
+        <ul class="roles" aria-label="Roles I am looking for">
+          <li>Data Scientist</li>
+          <li>Machine Learning Engineer</li>
+          <li>AI Engineer</li>
+          <li>Software Engineer</li>
+        </ul>
+      </div>
+      <div>
+        <ul class="facts">
+          <li><strong>Based in</strong> Pullman, WA</li>
+          <li><strong>MS Computer Science</strong> Washington State University, 3.93 GPA, May 2026</li>
+          <li><strong>Focus</strong> AI/ML and Data Science</li>
+          <li><strong>Work authorization</strong> F-1 OPT, eligible for the 24-month STEM OPT extension</li>
+        </ul>
+        <div class="links">
+          <a class="btn primary" href="https://github.com/sanjeevsk02">GitHub</a>
+          <a class="btn" href="https://www.linkedin.com/in/sanjeev-sreekumar-krishnan-a8b745212">LinkedIn</a>
+          <a class="btn" href="mailto:sanjusk02@gmail.com">Email</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="block" id="work" aria-labelledby="work-h">
+    <div class="sec-head"><h2 id="work-h">Projects</h2><span>3 selected</span></div>
+    <div class="projects">
+      <article class="card wide">
+        <span class="tag">computer vision</span>
+        <h3>Real-Time Drone Detection and Counting System</h3>
+        <div class="when">Jan 2026 to Apr 2026</div>
+        <div class="stats">
+          <div class="stat"><b>98.43%</b><span>mAP50</span></div>
+          <div class="stat"><b>98.29%</b><span>precision</span></div>
+          <div class="stat"><b>98.29%</b><span>recall</span></div>
+          <div class="stat"><b>72</b><span>frames per second</span></div>
+        </div>
+        <ul class="points">
+          <li>Curated and preprocessed a labeled dataset of <strong>1,359 UAV images</strong>, then fine-tuned YOLOv8n (3.2M parameters). It beat the 3.5x larger YOLOv8s baseline (94.34% mAP50) across controlled model-size comparisons.</li>
+          <li>Integrated ByteTrack with a custom position-based re-identification method. Detection quality was validated on a held-out test set of 111 images (112 drones, 6 false positives, 5 false negatives).</li>
+          <li>Deployed the full pipeline as a Streamlit web app with configurable virtual line-crossing counting, supporting image, video and live camera inference.</li>
+        </ul>
+        <ul class="chips"><li>Python</li><li>YOLOv8</li><li>ByteTrack</li><li>Pandas</li><li>Streamlit</li></ul>
+      </article>
+
+      <article class="card">
+        <span class="tag">full-stack</span>
+        <h3>NEXA Parking Web Application</h3>
+        <div class="when">Jan 2026 to Apr 2026</div>
+        <ul class="points">
+          <li>Designed a reviews and ratings analytics system with backend validation, duplicate prevention and automatically recalculated rating averages across <strong>40 REST API endpoints</strong>.</li>
+          <li>Built 8 host-facing dashboard pages showing live booking and ratings data for 3 user roles (Host, Renter, Admin) in a 3-person team.</li>
+          <li>Added review-eligibility logic that blocks reviews on cancelled or declined bookings, so rating data stays clean.</li>
+        </ul>
+        <ul class="chips"><li>React.js</li><li>Node.js</li><li>Express.js</li><li>MongoDB</li></ul>
+      </article>
+
+      <article class="card">
+        <span class="tag">full-stack</span>
+        <h3>Note Board</h3>
+        <div class="when">Aug 2026</div>
+        <ul class="points">
+          <li>Built a full-stack CRUD app with a RESTful Express API (5 endpoints) on MongoDB and Mongoose, with distributed rate limiting through <strong>Upstash Redis</strong> and a custom sliding-window middleware.</li>
+          <li>Developed a responsive React 19 SPA with React Router and an Axios client layer that detects rate-limit responses and shows a dedicated fallback state.</li>
+        </ul>
+        <ul class="chips"><li>Node.js</li><li>Express</li><li>MongoDB</li><li>React</li><li>Upstash Redis</li></ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="block" id="paper" aria-labelledby="paper-h">
+    <div class="sec-head"><h2 id="paper-h">Publication</h2><span>co-author</span></div>
+    <div class="rows">
+      <div class="row">
+        <div class="when">Dec 2023<br>Published 2024</div>
+        <div>
+          <h3><a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=F37ad0kAAAAJ&amp;citation_for_view=F37ad0kAAAAJ:mqGkWRiPAHEC">Bone Fracture Detection using Artificial Intelligence - A Systematic Review</a></h3>
+          <p>S. Shreekumar, A. M. Nair, T. Sanap and R. K. Sarkar. Grenze International Journal of Engineering and Technology, Hinweis Research, vol. 10, no. 1, p. 2286, 2024. Guided by Dr. Vaibhav E. Narawade.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="school" aria-labelledby="school-h">
+    <div class="sec-head"><h2 id="school-h">Education and experience</h2><span>most recent first</span></div>
+    <div class="rows">
+      <div class="row">
+        <div class="when">Jan 2025 to May 2026</div>
+        <div>
+          <h3>Master of Science in Computer Science</h3>
+          <p>Washington State University, Pullman, WA. GPA 3.93. Focus on Artificial Intelligence and Machine Learning, and Data Science.</p>
+          <p>Coursework: Machine Learning, Data Science, Artificial Intelligence, Computer Vision, Neural Networks, Algorithmics, Numerical Analysis, Software Quality, Web Development.</p>
+        </div>
+      </div>
+      <div class="row">
+        <div class="when">Aug 2025 to Mar 2026</div>
+        <div>
+          <h3>Crew Member and Cashier</h3>
+          <p>Little Caesars and Carlita's, WSU Dining Services.</p>
+          <ul>
+            <li>Front-line staff at two high-volume campus dining venues. Handled walk-up, phone and online orders, cash and point-of-sale transactions, and fixed issues on the spot during rush periods.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="row">
+        <div class="when">Oct 2020 to May 2024</div>
+        <div>
+          <h3>Bachelor of Technology in Computer Engineering, Minor in Data Science</h3>
+          <p>D.Y. Patil University, India. GPA 3.93 out of 4.0 (WES evaluated).</p>
+        </div>
+      </div>
+      <div class="row">
+        <div class="when">Oct 2021 to Dec 2021</div>
+        <div>
+          <h3>RPA Virtual Intern</h3>
+          <p>Blue Prism (Blue Prism University).</p>
+          <ul>
+            <li>Completed a virtual internship in Robotic Process Automation and learned the Blue Prism toolset.</li>
+            <li>Built automation processes in Blue Prism, including a Facebook login automation.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="stack" aria-labelledby="stack-h">
+    <div class="sec-head"><h2 id="stack-h">Skills and certifications</h2><span>what I use</span></div>
+    <div class="skills">
+      <div class="box">
+        <span class="tag">data science and ML</span>
+        <ul class="chips"><li>Python</li><li>PyTorch</li><li>NumPy</li><li>Pandas</li><li>Deep learning (CNNs)</li><li>Computer vision</li><li>YOLOv8</li><li>Transfer learning</li><li>Model evaluation and benchmarking (precision, recall, mAP)</li><li>Statistical analysis</li><li>Exploratory data analysis</li></ul>
+      </div>
+      <div class="box">
+        <span class="tag">languages</span>
+        <ul class="chips"><li>Python</li><li>JavaScript</li><li>SQL</li><li>HTML</li><li>CSS</li></ul>
+      </div>
+      <div class="box">
+        <span class="tag">web development</span>
+        <ul class="chips"><li>React</li><li>Node.js</li><li>Express.js</li><li>MongoDB</li><li>REST APIs</li></ul>
+      </div>
+      <div class="box">
+        <span class="tag">tools and platforms</span>
+        <ul class="chips"><li>Git</li><li>GitHub</li><li>Streamlit</li><li>Jupyter</li></ul>
+      </div>
+      <div class="box" style="grid-column: 1 / -1;">
+        <span class="tag">certifications</span>
+        <ul class="chips"><li>Generative AI with Large Language Models, Coursera</li><li>Fundamentals of Deep Learning, NVIDIA Deep Learning Institute</li><li>Entrepreneurship Essentials, Harvard Business School Online</li><li>Business Analytics and Sustainable Business Strategy, Harvard Business School Online</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="contact" aria-labelledby="contact-h">
+    <div class="sec-head"><h2 id="contact-h">Contact</h2><span>say hi</span></div>
+    <div class="contact">
+      <p>I'm looking for full-time data scientist, ML engineer, AI engineer and software engineer roles. Email is the quickest way to reach me.</p>
+      <div class="addr">
+        <span>Email: <a href="mailto:sanjusk02@gmail.com">sanjusk02@gmail.com</a></span>
+        <span>GitHub: <a href="https://github.com/sanjeevsk02">github.com/sanjeevsk02</a></span>
+        <span>LinkedIn: <a href="https://www.linkedin.com/in/sanjeev-sreekumar-krishnan-a8b745212">linkedin.com/in/sanjeev-sreekumar-krishnan-a8b745212</a></span>
+      </div>
+    </div>
+  </section>
+
+  <footer>Sanjeev Sreekumar Krishnan · Pullman, WA</footer>
+</div>
+</body>
+</html>
